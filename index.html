@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلند | نظام إدارة الطلبات لكل قنوات البيع الأونلاين</title>
+<meta name="description" content="بلند OMS — نظام واحد لإدارة الطلبات من تطبيقات التوصيل، طلبات السوشال ميديا، موقعك وتطبيقك الخاص، وطلبات QR. اربط قنواتك وأدرها من شاشة واحدة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Blend brand */
+  --ink:#00271A;          /* primary deep green */
+  --ink-2:#002016;
+  --ink-soft:#335248;
+  --muted:#667D76;
+  --faint:#99A9A3;
+  --line:#E6EAE9;
+  --bg:#FFFFFF;
+  --tint:#F3F5F4;
+  --lime:#7FE22B;         /* primary accent */
+  --lime-soft:#E0FBC0;
+  /* secondary palette → channel coding */
+  --c-delivery:#653100;  --c-delivery-t:#FFD0A4;
+  --c-direct:#000040;    --c-direct-t:#D7D7FF;
+  --c-qr:#343100;        --c-qr-t:#FFF9A2;
+  --c-social:#003A1D;    --c-social-t:#E0FBC0;
+  --c-phone:#335248;     --c-phone-t:#E6EAE9;
+  --radius:18px;
+  --max:1160px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);
+  line-height:1.8;font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-weight:700;line-height:1.45;letter-spacing:-.2px}
+a{color:inherit;text-decoration:none}
+.en{font-family:'Inter',sans-serif}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* offer bar */
+.offer{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:9px 16px}
+.offer b{color:var(--lime)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:32px;height:68px}
+.logo{font-weight:700;font-size:24px;display:flex;align-items:center;gap:9px}
+.logo .dot{width:13px;height:13px;border-radius:4px;background:var(--lime);box-shadow:0 0 0 3px var(--lime-soft)}
+.nav-links{display:flex;gap:24px;font-size:15px;color:var(--ink-soft);font-weight:500;align-items:center}
+.nav-links a:hover{color:var(--ink)}
+/* dropdown */
+.dd{position:relative}
+.dd-btn{font-family:inherit;font-size:15px;font-weight:500;color:var(--ink-soft);background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 0}
+.dd-btn::after{content:"▾";font-size:11px;transition:.2s}
+.dd:hover .dd-btn,.dd.open .dd-btn{color:var(--ink)}
+.dd.open .dd-btn::after{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:290px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,39,26,.14);padding:10px;opacity:0;visibility:hidden;transform:translateY(6px);transition:.18s;z-index:60}
+.dd:hover .dd-menu,.dd.open .dd-menu{opacity:1;visibility:visible;transform:none}
+.dd-menu a{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:12px}
+.dd-menu a:hover{background:var(--tint)}
+.dd-menu .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.dd-menu b{font-size:14px;display:block;color:var(--ink)}
+.dd-menu small{font-size:12px;color:var(--muted);line-height:1.6;display:block}
+.dd-menu .tag{font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--lime);color:var(--ink);margin-inline-start:6px;vertical-align:middle}
+.badge.new{background:var(--lime);color:var(--ink)}
+.nav-cta{margin-inline-start:auto;display:flex;gap:12px;align-items:center}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:12px 26px;border-radius:999px;transition:.2s;cursor:pointer;border:none}
+.btn-primary{background:var(--lime);color:var(--ink);box-shadow:0 6px 18px rgba(127,226,43,.35)}
+.btn-primary:hover{background:#6fd11f;transform:translateY(-1px)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-2)}
+
+/* hero */
+.hero{padding:72px 0 48px;overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--lime-soft);border:1px solid #cdf0a4;padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(31px,4.3vw,50px);font-weight:700;line-height:1.4}
+.hero h1 .one{color:var(--ink);position:relative;white-space:nowrap}
+.hero h1 .one::after{content:"";position:absolute;inset-inline:0;bottom:6px;height:14px;background:var(--lime);z-index:-1;border-radius:3px;opacity:.85}
+.hero p.lead{font-size:18.5px;color:var(--ink-soft);margin:22px 0 30px;max-width:54ch}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.channel-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.ctag{font-size:13px;font-weight:600;padding:7px 15px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink-soft)}
+.ctag i{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block}
+
+/* live queue over restaurant photo */
+.stage{position:relative;min-height:540px}
+.stage .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px;z-index:0}
+.stage::after{content:"";position:absolute;inset:0;border-radius:28px;background:linear-gradient(200deg,rgba(0,39,26,.05),rgba(0,39,26,.55));z-index:1}
+.screen{position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px rgba(0,39,26,.28);overflow:hidden;margin:52px 26px 26px}
+
+/* image band */
+.band{position:relative;border-radius:28px;overflow:hidden;min-height:380px;display:flex;align-items:flex-end}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,32,22,.82))}
+.band .band-in{position:relative;z-index:1;color:#fff;padding:44px;max-width:640px}
+.band h2{font-size:clamp(23px,3vw,32px);margin-bottom:10px}
+.band p{color:#d9e2de;font-size:16px}
+.screen-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600;background:var(--tint)}
+.pill{font-size:11.5px;padding:3px 10px;border-radius:999px;background:var(--lime-soft);color:var(--ink);font-weight:700}
+.queue{padding:14px;display:flex;flex-direction:column;gap:10px;min-height:340px}
+.order{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff;animation:slideIn .55s cubic-bezier(.2,.9,.3,1) both}
+.order .src{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.order .meta{flex:1;min-width:0}
+.order .meta b{font-size:13.5px;display:block}
+.order .meta small{color:var(--muted);font-size:12px}
+.order .state{font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--lime-soft);color:var(--ink);white-space:nowrap}
+.order .state.new{background:var(--tint);color:var(--ink-soft)}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+/* channel strip */
+.logos{border-block:1px solid var(--line);padding:24px 0;background:var(--tint)}
+.logos .wrap{display:flex;align-items:center;gap:30px;justify-content:center;flex-wrap:wrap}
+.logos span{font-weight:700;color:var(--faint);font-size:16px}
+.logos .lbl{font-size:13px;color:var(--muted);font-weight:500}
+
+/* sections */
+section{padding:88px 0}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(25px,3.3vw,36px)}
+.sec-head p{color:var(--ink-soft);margin-top:14px;font-size:17px}
+.sec-head .eyebrow{margin-bottom:16px}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;background:#fff}
+.step .num{font-weight:700;font-size:15px;color:var(--ink);background:var(--lime);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--ink-soft);font-size:15px}
+
+/* LAYERS */
+.layers-sec{background:var(--tint);border-block:1px solid var(--line)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab{font-family:inherit;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.tab .ln{font-size:11px;font-weight:700;color:var(--ink);background:var(--lime-soft);padding:2px 8px;border-radius:999px}
+.tab:hover{border-color:var(--ink)}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab.active .ln{background:var(--lime);color:var(--ink)}
+.panel{display:none;animation:fadeUp .4s ease both}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel-head{margin-bottom:26px}
+.panel-head h3{font-size:22px}
+.panel-head p{color:var(--ink-soft);font-size:15.5px;max-width:60ch;margin-top:6px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;transition:.2s}
+.fcard:hover{box-shadow:0 14px 34px rgba(0,39,26,.09);transform:translateY(-2px);border-color:#cfe8c0}
+.fcard h4{font-size:15.5px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fcard p{color:var(--ink-soft);font-size:13.8px;line-height:1.75}
+.badge{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.badge.now{background:var(--lime-soft);color:var(--c-social)}
+.badge.soon{background:var(--tint);color:var(--muted);border:1px solid var(--line)}
+.ai-chip{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--lime);letter-spacing:.3px}
+
+/* product family */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prod{border:1px solid var(--line);border-radius:22px;padding:30px 26px;background:#fff;display:flex;flex-direction:column;gap:12px;transition:.25s;position:relative;overflow:hidden}
+.prod:hover{transform:translateY(-3px);box-shadow:0 20px 48px rgba(0,39,26,.10)}
+.prod .p-ic{width:46px;height:46px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:21px}
+.prod h3{font-size:19px}
+.prod .p-tag{font-size:11px;font-weight:700;color:var(--muted)}
+.prod p{color:var(--ink-soft);font-size:14.5px;flex:1}
+.prod .p-link{font-size:14px;font-weight:700;color:var(--ink)}
+.prod .p-link::after{content:" ←"}
+.prod.hero-prod{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prod.hero-prod h3,.prod.hero-prod .p-link{color:#fff}
+.prod.hero-prod p{color:#99A9A3}
+.prod.hero-prod .p-ic{background:rgba(127,226,43,.15)}
+.prod.hero-prod .p-tag{color:var(--lime)}
+.prod-core{margin-top:18px;border:1px solid var(--line);border-radius:22px;padding:22px 28px;background:var(--tint);display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.prod-core b{font-size:16px}
+.prod-core span{color:var(--ink-soft);font-size:14px}
+
+/* anti-POS band */
+.notpos{background:var(--ink);color:#fff;border-radius:28px;padding:56px 44px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.notpos::after{content:"";position:absolute;inset-inline-start:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(127,226,43,.22),transparent 70%)}
+.notpos>*{position:relative;z-index:1}
+.notpos h2{font-size:clamp(23px,2.9vw,33px);margin-bottom:14px}
+.notpos h2 span{color:var(--lime)}
+.notpos p{color:#99A9A3;font-size:16px}
+.notpos ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.notpos li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.notpos li::before{content:"✓";color:var(--lime);font-weight:700}
+
+/* stats */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center}
+.stat b{font-family:'Inter','IBM Plex Sans Arabic',sans-serif;font-size:clamp(34px,4vw,52px);font-weight:700;display:block;color:var(--ink)}
+.stat b em{font-style:normal;color:var(--lime)}
+.stat span{color:var(--ink-soft);font-size:15px}
+
+/* sectors — photo cards */
+.sectors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sector{border-radius:22px;padding:26px 22px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;transition:.25s;position:relative;overflow:hidden;color:#fff}
+.sector img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.4s}
+.sector::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,32,22,.05) 30%,rgba(0,32,22,.85))}
+.sector>h3,.sector>p{position:relative;z-index:1}
+.sector:hover{transform:translateY(-3px)}
+.sector:hover img{transform:scale(1.05)}
+.sector h3{font-size:19px}
+.sector p{font-size:13.5px;margin-top:4px;color:#d9e2de}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px;background:#fff}
+details[open]{border-color:var(--lime);box-shadow:0 8px 26px rgba(127,226,43,.14)}
+summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::after{content:"+";font-size:22px;color:var(--ink);transition:.2s;flex-shrink:0}
+details[open] summary::after{transform:rotate(45deg);color:var(--lime)}
+details p{color:var(--ink-soft);margin-top:12px;font-size:15px}
+
+/* cta */
+.cta{background:var(--ink);border-radius:28px;color:#fff;text-align:center;padding:70px 30px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 120%,rgba(127,226,43,.25),transparent)}
+.cta>*{position:relative;z-index:1}
+.cta h2{font-size:clamp(25px,3.5vw,38px);max-width:22ch;margin:0 auto 18px}
+.cta p{color:#99A9A3;margin-bottom:30px}
+.cta .btn{background:var(--lime);color:var(--ink)}
+.cta .btn:hover{transform:translateY(-2px)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--tint)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px}
+.foot-grid h4{font-size:15px;margin-bottom:14px}
+.foot-grid a{display:block;color:var(--ink-soft);font-size:14.5px;margin-bottom:9px}
+.foot-grid a:hover{color:var(--ink)}
+.copyright{border-top:1px solid var(--line);padding-top:22px;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:960px){
+  .hero-grid,.notpos{grid-template-columns:1fr}
+  .steps,.fgrid,.stats-grid,.prod-grid{grid-template-columns:1fr}
+  .sectors-grid,.foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .stage{min-height:auto}
+}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="offer">وفّر <b>50%</b> لمدة 12 شهرًا — عرض لفترة محدودة، ابدأ اليوم</div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="dot"></span>بلند</a>
+    <div class="nav-links">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">المنتجات</button>
+        <div class="dd-menu">
+          <a href="#layers" data-tab="p2">
+            <span class="ic" style="background:var(--lime-soft)">🖥️</span>
+            <span><b>بلند OMS</b><small>نظام إدارة الطلبات — كل قنواتك في شاشة واحدة</small></span>
+          </a>
+          <a href="#layers" data-tab="p1">
+            <span class="ic" style="background:var(--lime-soft)">🔔</span>
+            <span><b>واتساب Alarm <span class="tag">جديد</span></b><small>تنبيهات فورية على واتساب — طلب جديد، قناة توقفت، صنف نفد</small></span>
+          </a>
+          <a href="#layers" data-tab="p4">
+            <span class="ic" style="background:var(--tint)">✨</span>
+            <span><b>Blend AI <span class="tag">جديد</span></b><small>مساعدك الذكي — اسأله عن مبيعاتك ويتنبأ بطلبك</small></span>
+          </a>
+          <a href="#layers" data-tab="p4">
+            <span class="ic" style="background:var(--tint)">💳</span>
+            <span><b>BlendPay <span class="tag">جديد</span></b><small>مدفوعات كل القنوات — رابط دفع، دفع أونلاين، ودفع QR</small></span>
+          </a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">القنوات</button>
+        <div class="dd-menu">
+          <a href="#layers" data-tab="p1"><span class="ic" style="background:var(--tint)">🛵</span><span><b>تطبيقات التوصيل</b><small>جاهز، هنقرستيشن، كيتا، تويو، مرسول</small></span></a>
+          <a href="#layers" data-tab="p1"><span class="ic" style="background:var(--tint)">🌐</span><span><b>الطلب المباشر</b><small>موقعك وتطبيقك الخاص — بدون عمولات</small></span></a>
+          <a href="#layers" data-tab="p1"><span class="ic" style="background:var(--tint)">📱</span><span><b>طلبات QR</b><small>طلب من الطاولة أو قوائم الاستلام</small></span></a>
+          <a href="#layers" data-tab="p1"><span class="ic" style="background:var(--tint)">💬</span><span><b>طلبات السوشال ميديا</b><small>واتساب وإنستقرام إلى نفس الشاشة</small></span></a>
+        </div>
+      </div>
+      <a href="#layers">النظام</a>
+      <a href="#sectors">القطاعات</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="https://tryblend.net/ar">دخول التاجر</a>
+      <a class="btn btn-primary" href="https://tryblend.net/ar/request-demo">طلب عرض النظام</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">⚡ نظام إدارة الطلبات OMS — يعتمد عليه أكثر من 1,500 فرع</span>
+      <h1>كل قنوات البيع الأونلاين.<br><span class="one">نظام واحد لإدارة الطلبات.</span></h1>
+      <p class="lead">تطبيقات التوصيل، طلبات واتساب وإنستقرام، موقعك وتطبيقك الخاص، وطلبات QR — كلها تصب في شاشة واحدة. اربط قنواتك، أدر أصنافك ومخزونك، وتابع أرباحك من مكان واحد.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://tryblend.net/ar/request-demo">اطلب عرضًا مجانيًا</a>
+        <a class="btn btn-ghost" href="#layers">استكشف النظام</a>
+      </div>
+      <div class="channel-tags" id="channels">
+        <span class="ctag"><i></i>تطبيقات التوصيل</span>
+        <span class="ctag"><i></i>طلبات السوشال ميديا</span>
+        <span class="ctag"><i></i>موقعك وتطبيقك الخاص</span>
+        <span class="ctag"><i></i>طلبات QR</span>
+        <span class="ctag"><i></i>الطلبات الهاتفية</span>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <img class="photo" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=70" alt="" loading="lazy">
+      <div class="screen">
+        <div class="screen-top">
+          لوحة بلند — كل القنوات
+          <span class="pill" id="live-count">5 طلبات نشطة</span>
+        </div>
+        <div class="queue" id="queue"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="logos">
+  <div class="wrap">
+    <span class="lbl">قنوات وأنظمة مربوطة:</span>
+    <span>جاهز</span><span>هنقرستيشن</span><span>كيتا</span><span>تويو</span><span>مرسول</span><span>واتساب</span><span>نقاط البيع</span>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">كيف يعمل بلند؟</span>
+      <h2>ثلاث خطوات — وكل طلباتك تحت السيطرة</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">١</div>
+        <h3>اربط قنواتك</h3>
+        <p>تطبيقات التوصيل، واتساب، موقعك، QR — أي قناة بيع أونلاين تنضم لنفس النظام خلال 24–72 ساعة.</p>
+      </div>
+      <div class="step">
+        <div class="num">٢</div>
+        <h3>أدر من شاشة واحدة</h3>
+        <p>طلبات موحّدة، قائمة واحدة تُحدَّث على كل القنوات، ومخزون يتزامن تلقائيًا.</p>
+      </div>
+      <div class="step">
+        <div class="num">٣</div>
+        <h3>نفّذ وحلّل</h3>
+        <p>وجّه الطلبات للمطبخ والسائقين، وتابع مبيعاتك وأرباحك الفعلية لكل قناة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">عائلة منتجات بلند</span>
+      <h2>ثلاثة منتجات — منظومة واحدة</h2>
+      <p>ابدأ بما تحتاجه اليوم، وكبّر خطوة بخطوة. كلها تعمل على نفس البيانات ونفس الشاشة.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod">
+        <span class="p-ic">🔔</span>
+        <span class="p-tag">ابدأ من هنا — منتج الدخول</span>
+        <h3>واتساب Alarm</h3>
+        <p>تنبيهات فورية على واتساب لك ولعميلك: طلب جديد، قناة توقفت، صنف نفد، طلب تأخر، أو تطبيق توصيل انقطع. أنت تعيش على واتساب — وبلند كذلك. اعرف قبل أن تخسر.</p>
+        <a class="p-link" href="#layers" data-tab="p1">اكتشف التنبيهات</a>
+      </div>
+      <div class="prod hero-prod">
+        <span class="p-ic">✨</span>
+        <span class="p-tag">الذكاء في كل طبقة</span>
+        <h3>Blend AI</h3>
+        <p>اسأله بلغتك: "كيف كانت مبيعات فرع الصحافة أمس مقارنة بجاهز؟" — يجيب، يتوقع الطلب، يقترح الأسعار، ويكتشف أي خلل في قنواتك وينبّهك عبر واتساب قبل أن تتفاقم المشكلة.</p>
+        <a class="p-link" href="#layers" data-tab="p4">شاهد الذكاء في النظام</a>
+      </div>
+      <div class="prod">
+        <span class="p-ic">💳</span>
+        <span class="p-tag">كل ريال يدخل، محسوب</span>
+        <h3>BlendPay</h3>
+        <p>مدفوعات كل قنواتك: دفع أونلاين في موقعك، رابط دفع في واتساب، ودفع QR من الطاولة — وكل التسويات تلتقي بالمطابقة المالية في مكان واحد.</p>
+        <a class="p-link" href="#layers" data-tab="p4">اعرف عن المدفوعات</a>
+      </div>
+    </div>
+    <div class="prod-core">
+      <div><b>🖥️ بلند OMS — قلب المنظومة</b><br><span>نظام إدارة الطلبات الذي تعمل عليه المنتجات الثلاثة: كل قنواتك، قائمة واحدة، مخزون متزامن، وشاشة واحدة.</span></div>
+      <a class="btn btn-dark" href="https://tryblend.net/ar/request-demo">طلب عرض النظام</a>
+    </div>
+  </div>
+</section>
+
+<section class="layers-sec" id="layers">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">منظومة بلند</span>
+      <h2>خمس طبقات تدير رحلة الطلب كاملة</h2>
+      <p>من لحظة وصول الطلب من أي قناة، حتى تنفيذه وتحليل أرباحه — كل طبقة تبني على التي قبلها.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-panel="p1" role="tab"><span class="ln">١</span>قنوات الطلب</button>
+      <button class="tab" data-panel="p2" role="tab"><span class="ln">٢</span>قلب النظام OMS</button>
+      <button class="tab" data-panel="p3" role="tab"><span class="ln">٣</span>التشغيل والتوصيل</button>
+      <button class="tab" data-panel="p4" role="tab"><span class="ln">٤</span>التقارير والأموال</button>
+      <button class="tab" data-panel="p5" role="tab"><span class="ln">٥</span>المنصة والربط</button>
+    </div>
+
+    <!-- Layer 1 -->
+    <div class="panel active" id="p1">
+      <div class="panel-head">
+        <h3>قنوات الطلب — من أين تأتي طلباتك؟</h3>
+        <p>كل قناة بيع أونلاين تنضم لنفس الشاشة. أضف قنوات جديدة بدون أنظمة إضافية.</p>
+      </div>
+      <div class="fgrid">
+        <div class="fcard"><h4>تطبيقات التوصيل <span class="badge now">متوفر الآن</span></h4><p>ربط مباشر مع جاهز، هنقرستيشن، كيتا، تويو، مرسول وغيرها — استقبال آلي بدون أجهزة التطبيقات.</p></div>
+        <div class="fcard"><h4>الطلب المباشر — موقعك الخاص <span class="badge soon">قريبًا</span></h4><p>موقع طلبات بعلامتك التجارية، بدون عمولات — طلباتك وعملاؤك ملكك أنت.</p></div>
+        <div class="fcard"><h4>الطلب المباشر — تطبيقك الخاص <span class="badge soon">قريبًا</span></h4><p>تطبيق جوال بعلامتك التجارية للسلاسل والعلامات الكبيرة.</p></div>
+        <div class="fcard"><h4>طلبات QR <span class="badge soon">قريبًا</span></h4><p>طلب من الطاولة داخل الصالة أو قوائم QR للاستلام — بدون انتظار وبدون كاشير.</p></div>
+        <div class="fcard"><h4>طلبات السوشال ميديا <span class="badge soon">قريبًا</span> <span class="ai-chip">AI</span></h4><p>استقبال الطلبات من واتساب وإنستقرام مباشرة إلى نفس شاشة الطلبات — ووكيل ذكي يستقبل الطلب ويؤكده محادثةً بدون موظف.</p></div>
+        <div class="fcard"><h4>الطلب من خرائط قوقل <span class="badge soon">قريبًا</span></h4><p>رابط طلب مباشر من ملفك التجاري في قوقل — حوّل الباحثين إلى طلبات.</p></div>
+        <div class="fcard"><h4>الطلبات الهاتفية <span class="badge now">متوفر الآن</span></h4><p>إدخال طلبات الاتصال يدويًا لتدخل نفس الطابور مع بقية القنوات.</p></div>
+        <div class="fcard" style="border-color:var(--lime)"><h4>واتساب Alarm <span class="badge new">منتج جديد</span></h4><p>تنبيهات فورية على واتساب لك ولعميلك — طلب جديد، قناة توقفت، صنف نفد، أو طلب تأخر. اعرف قبل أن تخسر.</p></div>
+      </div>
+    </div>
+
+    <!-- Layer 2 -->
+    <div class="panel" id="p2">
+      <div class="panel-head">
+        <h3>قلب النظام — إدارة موحّدة لكل شيء</h3>
+        <p>هنا تلتقي كل القنوات: طابور واحد، قائمة واحدة، مخزون واحد — مهما تعددت المنصات والفروع.</p>
+      </div>
+      <div class="fgrid">
+        <div class="fcard"><h4>شاشة الطلبات الموحّدة <span class="badge now">متوفر الآن</span></h4><p>كل الطلبات من كل القنوات في طابور واحد — ولا طلب يضيع.</p></div>
+        <div class="fcard"><h4>القبول الآلي وقواعد الطلبات <span class="badge now">متوفر الآن</span> <span class="ai-chip">AI</span></h4><p>قواعد قبول ورفض وأوقات تحضير مخصصة لكل قناة — وBlend AI يتوقع وقت التحضير حسب ضغط المطبخ.</p></div>
+        <div class="fcard"><h4>إدارة القوائم والأصناف <span class="badge now">متوفر الآن</span></h4><p>قائمة واحدة تُحدَّث على كل القنوات بضغطة زر — تعديل وإضافة وإخفاء.</p></div>
+        <div class="fcard"><h4>تسعير وإتاحة لكل قناة <span class="badge now">متوفر الآن</span></h4><p>أسعار مختلفة لكل تطبيق، وإيقاف أصناف على قناة دون غيرها.</p></div>
+        <div class="fcard"><h4>مزامنة المخزون <span class="badge now">متوفر الآن</span></h4><p>نفد الصنف؟ يُخفى تلقائيًا من كل القنوات قبل أن يطلبه العميل.</p></div>
+        <div class="fcard"><h4>تعدد الفروع والعلامات <span class="badge now">متوفر الآن</span></h4><p>أدر كل فروعك وعلاماتك السحابية من حساب واحد.</p></div>
+        <div class="fcard"><h4>مزامنة حالة الطلب <span class="badge now">متوفر الآن</span></h4><p>حالة الطلب تتحدث تلقائيًا في كل قناة — والعميل يتابع طلبه لحظة بلحظة.</p></div>
+      </div>
+    </div>
+
+    <!-- Layer 3 -->
+    <div class="panel" id="p3">
+      <div class="panel-head">
+        <h3>التشغيل والتوصيل — من الشاشة إلى العميل</h3>
+        <p>وجّه الطلبات للمطبخ والسائقين ونفّذها أسرع — مع تتبّع مباشر للعميل.</p>
+      </div>
+      <div class="fgrid">
+        <div class="fcard"><h4>شاشة المطبخ KDS <span class="badge soon">قريبًا</span></h4><p>الطلبات تصل لمحطات التحضير مباشرة — بدون طباعة وبدون صياح.</p></div>
+        <div class="fcard"><h4>إدارة السائقين <span class="badge now">متوفر الآن</span> <span class="ai-chip">AI</span></h4><p>وزّع الطلبات على سائقيك أو أسندها تلقائيًا لأساطيل التوصيل — بتوزيع ذكي حسب المسافة والحمل.</p></div>
+        <div class="fcard"><h4>ربط أساطيل التوصيل <span class="badge soon">قريبًا</span></h4><p>وصّل طلباتك المباشرة عبر أساطيل الشركات — بدون أسطول خاص.</p></div>
+        <div class="fcard"><h4>صفحة تتبّع الطلب <span class="badge soon">قريبًا</span></h4><p>رابط تتبّع مباشر بعلامتك التجارية لطلبات موقعك والسوشال ميديا.</p></div>
+        <div class="fcard"><h4>الاستلام من الفرع <span class="badge soon">قريبًا</span></h4><p>إشعارات "وصلت" للاستلام من الفرع أو من السيارة.</p></div>
+      </div>
+    </div>
+
+    <!-- Layer 4 -->
+    <div class="panel" id="p4">
+      <div class="panel-head">
+        <h3>التقارير والأموال — اعرف أرباحك الحقيقية</h3>
+        <p>ليست مجرد أرقام مبيعات — بل مطابقة مالية، وربحية فعلية لكل قناة، وبيانات عملائك ملكك أنت.</p>
+      </div>
+      <div class="fgrid">
+        <div class="fcard"><h4>تحليلات المبيعات لكل قناة <span class="badge now">متوفر الآن</span></h4><p>قارن أداء جاهز مقابل موقعك مقابل QR — واعرف أين تنمو.</p></div>
+        <div class="fcard"><h4>المطابقة المالية <span class="badge now">متوفر الآن</span></h4><p>طابق تحويلات التطبيقات مع طلباتك الفعلية — واكتشف أي مبلغ ناقص.</p></div>
+        <div class="fcard"><h4>الربحية بعد العمولات <span class="badge soon">قريبًا</span></h4><p>هامشك الحقيقي لكل قناة بعد خصم العمولات والرسوم.</p></div>
+        <div class="fcard"><h4>ذكاء القوائم <span class="badge soon">قريبًا</span> <span class="ai-chip">AI</span></h4><p>الأصناف الأكثر والأقل مبيعًا، توقع الطلب، واقتراح الأسعار لرفع متوسط الفاتورة.</p></div>
+        <div class="fcard"><h4>بيانات عملائك ملكك <span class="badge soon">قريبًا</span></h4><p>القنوات المباشرة تبني قاعدة عملائك — أرقامهم وطلباتهم وعروضك لهم، بدون وسيط.</p></div>
+        <div class="fcard" style="border-color:var(--lime)"><h4>Blend AI <span class="badge new">منتج جديد</span></h4><p>مساعدك الذكي — اسأله عن مبيعاتك بلغتك، يتوقع الطلب، يقترح أسعارك، وإذا انخفضت مبيعات قناة فجأة ينبّهك فورًا عبر واتساب Alarm.</p></div>
+        <div class="fcard" style="border-color:var(--lime)"><h4>BlendPay <span class="badge new">منتج جديد</span></h4><p>استقبل المدفوعات من أي قناة — رابط دفع في واتساب، دفع أونلاين في موقعك، أو دفع من الطاولة — وكل التسويات تلتقي بالمطابقة المالية. كل ريال يدخل، محسوب.</p></div>
+      </div>
+    </div>
+
+    <!-- Layer 5 -->
+    <div class="panel" id="p5">
+      <div class="panel-head">
+        <h3>المنصة والربط — يتكامل مع أنظمتك ولا يستبدلها</h3>
+        <p>بلند ليس كاشير — يشتغل مع كاشيرك الحالي وأنظمتك المحاسبية وأي نظام آخر.</p>
+      </div>
+      <div class="fgrid">
+        <div class="fcard"><h4>ربط أنظمة نقاط البيع <span class="badge now">متوفر الآن</span></h4><p>يرتبط بكاشيرك الحالي — أكثر من 40 نظامًا مدعومًا، بدون تغيير أجهزتك.</p></div>
+        <div class="fcard"><h4>واجهة برمجية API مفتوحة <span class="badge soon">قريبًا</span></h4><p>للسلاسل والأنظمة الخاصة — اربط بلند بأي نظام تبنيه بنفسك.</p></div>
+        <div class="fcard"><h4>الربط المحاسبي <span class="badge soon">قريبًا</span></h4><p>مزامنة المبيعات مع أنظمتك المحاسبية تلقائيًا.</p></div>
+        <div class="fcard"><h4>صلاحيات وأدوار المستخدمين <span class="badge now">متوفر الآن</span></h4><p>شاشة المالك غير شاشة مدير الفرع — كلٌّ يرى ما يخصه.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="band">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=70" alt="مطعم يعمل بنظام بلند" loading="lazy">
+      <div class="band-in">
+        <h2>مبني لإيقاع مطعمك — لحظة الذروة وما بعدها</h2>
+        <p>من ضغط ساعة الغداء إلى هدوء آخر الليل، بلند يحافظ على طابور طلبات مرتّب، مطبخ متزن، وعميل يعرف متى يصل طلبه — مهما كانت القناة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="notpos">
+      <div>
+        <h2>بلند ليس كاشير — <span>وهذه ميزة.</span></h2>
+        <p>لا نطلب منك تغيير أجهزتك أو تدريب فريقك من جديد. بلند طبقة إدارة الطلبات التي تجلس فوق أنظمتك الحالية وتربطها كلها ببعض.</p>
+      </div>
+      <ul>
+        <li>يشتغل مع كاشيرك الحالي — أو بدون كاشير أصلًا</li>
+        <li>أي تابلت أو آيباد أو لابتوب يكفي</li>
+        <li>ربط خلال 24 إلى 72 ساعة فقط</li>
+        <li>أضف قنوات جديدة بدون أنظمة جديدة</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b data-count="1500">0</b><span>فرع بقطاعات مختلفة</span></div>
+      <div class="stat"><b data-count="40">0</b><span>نظام ربط تقني وأكثر</span></div>
+      <div class="stat"><b data-count="100">0</b><span>% طلبات بدون فقدان</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sectors" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">القطاعات</span>
+      <h2>لكل من يبيع أونلاين — مهما كان نشاطه</h2>
+    </div>
+    <div class="sectors-grid">
+      <a class="sector" href="https://tryblend.net/ar/sectors?sector=restaurants"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=65" alt="" loading="lazy"><h3>المطاعم</h3><p>طلبات منظّمة من كل القنوات وسرعة أعلى في التنفيذ.</p></a>
+      <a class="sector" href="https://tryblend.net/ar/sectors?sector=cafe"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=65" alt="" loading="lazy"><h3>المقاهي</h3><p>ذروة الصباح تحت السيطرة — كل الطلبات في شاشة واحدة.</p></a>
+      <a class="sector" href="https://tryblend.net/ar/sectors?sector=suppliers"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=65" alt="" loading="lazy"><h3>التجزئة</h3><p>مخزون متزامن وقوائم محدّثة على كل المنصات.</p></a>
+      <a class="sector" href="https://tryblend.net/ar/sectors"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=65" alt="" loading="lazy"><h3>المطابخ السحابية</h3><p>عدة علامات تجارية من مطبخ واحد وحساب واحد.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2>عندك استفسار؟ عندنا الجواب</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>ما الفرق بين بلند ونظام الكاشير POS؟</summary>
+        <p>الكاشير يسجّل البيع داخل الفرع. بلند نظام إدارة طلبات OMS — يجمع الطلبات من كل قنوات البيع الأونلاين (توصيل، سوشال ميديا، موقعك، QR) ويديرها من شاشة واحدة، ويرتبط بكاشيرك الحالي بدون استبداله.</p>
+      </details>
+      <details>
+        <summary>هل أحتاج أجهزة جديدة لاستخدام بلند؟</summary>
+        <p>لا. اربط بلند بكاشيرك الحالي أو استخدمه على أي تابلت أو آيباد أو لابتوب — بدون أجهزة إضافية.</p>
+      </details>
+      <details>
+        <summary>ما هي القنوات التي يمكن ربطها الآن؟</summary>
+        <p>حاليًا: تطبيقات التوصيل (جاهز، هنقرستيشن، كيتا، تويو، مرسول وغيرها) وأنظمة نقاط البيع والطلبات الهاتفية. وقريبًا: موقعك وتطبيقك الخاص، طلبات QR، وطلبات واتساب وإنستقرام.</p>
+      </details>
+      <details>
+        <summary>كم يستغرق الربط؟</summary>
+        <p>عادة من 24 إلى 72 ساعة حسب عدد القنوات والأنظمة.</p>
+      </details>
+      <details>
+        <summary>هل يمكن إدارة أكثر من فرع أو علامة تجارية؟</summary>
+        <p>نعم — فروع وعلامات سحابية متعددة من حساب واحد، مع صلاحيات مختلفة لكل مستخدم.</p>
+      </details>
+      <details>
+        <summary>هل يدعم بلند المطابقة المالية؟</summary>
+        <p>نعم. طابق تحويلات التطبيقات مع طلباتك الفعلية واكتشف أي فرق في المبالغ — ميزة يعتمد عليها عملاؤنا لحماية مستحقاتهم.</p>
+      </details>
+      <details>
+        <summary>وش المناطق اللي تغطيها بلند؟</summary>
+        <p>جميع مدن ومناطق السعودية، بالإضافة إلى الكويت والبحرين.</p>
+      </details>
+      <p style="text-align:center;margin-top:20px;color:var(--ink-soft)">أي استفسار آخر؟ <a href="https://wa.me/966562335454" style="color:var(--c-social);font-weight:600">تواصل معنا واتساب</a></p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>كل قنواتك، شاشة واحدة — ابدأ من اليوم</h2>
+      <p>عرض تجريبي مجاني — بدون التزام وبدون أجهزة جديدة.</p>
+      <a class="btn" href="https://tryblend.net/ar/request-demo">طلب عرض النظام</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#" style="margin-bottom:14px"><span class="dot"></span>بلند</a>
+        <p style="color:var(--ink-soft);font-size:14.5px">نظام إدارة الطلبات لكل قنوات البيع الأونلاين.<br>الصحافة، الرياض، المملكة العربية السعودية</p>
+      </div>
+      <div>
+        <h4>المنتجات</h4>
+        <a href="#products">واتساب Alarm</a>
+        <a href="#products">Blend AI</a>
+        <a href="#products">BlendPay</a>
+        <a href="#layers">بلند OMS</a>
+      </div>
+      <div>
+        <h4>القنوات</h4>
+        <a href="#channels">تطبيقات التوصيل</a>
+        <a href="#channels">الطلب المباشر</a>
+        <a href="#channels">طلبات QR</a>
+        <a href="#channels">طلبات السوشال ميديا</a>
+      </div>
+      <div>
+        <h4>النظام</h4>
+        <a href="#layers">شاشة الطلبات الموحّدة</a>
+        <a href="#layers">إدارة القوائم والمخزون</a>
+        <a href="#layers">المطابقة المالية</a>
+        <a href="https://tryblend.net/ar/integrations">الربط التقني</a>
+      </div>
+      <div>
+        <h4>الشركة</h4>
+        <a href="https://tryblend.net/ar/about">عن الشركة</a>
+        <a href="https://tryblend.net/ar/blog">المدونة</a>
+        <a href="https://tryblend.net/ar/investor-relations">علاقات المستثمرين</a>
+        <a href="https://tryblend.net/ar/request-demo">طلب عرض النظام</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>جميع الحقوق محفوظة © 2026 Blend</span>
+      <span>
+        <a href="https://x.com/tryblendnet">X</a> ·
+        <a href="https://www.instagram.com/tryblendnet">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/tryblendnet">LinkedIn</a> ·
+        <a href="https://wa.me/966556830693">WhatsApp</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* multi-channel live queue — neutral labels, lime accent only */
+const CH=[
+  {name:"جاهز"},
+  {name:"هنقرستيشن"},
+  {name:"كيتا"},
+  {name:"واتساب"},
+  {name:"الموقع"},
+  {name:"QR طاولة ٧"},
+  {name:"اتصال"}
+];
+const ITEMS=["برجر دجاج ×2","لاتيه مثلج ×1","بيتزا مارغريتا ×1","شاورما عربي ×3","كنافة بالقشطة ×1","سلطة سيزر ×2","موهيتو فراولة ×2","مندي لحم ×1","كروسان جبن ×2"];
+const queue=document.getElementById("queue");
+const liveCount=document.getElementById("live-count");
+let orderNo=2450;
+function addOrder(initial){
+  const ch=CH[Math.floor(Math.random()*CH.length)];
+  const item=ITEMS[Math.floor(Math.random()*ITEMS.length)];
+  const el=document.createElement("div");
+  el.className="order";
+  el.innerHTML=`
+    <span class="src" style="background:var(--tint);color:var(--ink-soft);border:1px solid var(--line)">${ch.name}</span>
+    <span class="meta"><b>طلب #${orderNo++}</b><small>${item}</small></span>
+    <span class="state new">جديد</span>`;
+  queue.prepend(el);
+  setTimeout(()=>{const s=el.querySelector(".state");if(s){s.textContent="مقبول";s.classList.remove("new")}},initial?800+Math.random()*2000:2200);
+  while(queue.children.length>5)queue.lastElementChild.remove();
+  liveCount.textContent=queue.children.length+" طلبات نشطة";
+}
+for(let i=0;i<5;i++)addOrder(true);
+const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(motionOK)setInterval(addOrder,3200);
+
+/* layer tabs */
+const tabs=document.querySelectorAll(".tab"),panels=document.querySelectorAll(".panel");
+function activateTab(panelId){
+  tabs.forEach(x=>x.classList.toggle("active",x.dataset.panel===panelId));
+  panels.forEach(p=>p.classList.toggle("active",p.id===panelId));
+}
+tabs.forEach(t=>t.addEventListener("click",()=>activateTab(t.dataset.panel)));
+
+/* dropdowns: click toggle (mobile/touch) + close on outside click */
+document.querySelectorAll(".dd").forEach(dd=>{
+  const btn=dd.querySelector(".dd-btn");
+  btn.addEventListener("click",e=>{
+    e.stopPropagation();
+    const open=dd.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open);
+    document.querySelectorAll(".dd").forEach(o=>{if(o!==dd)o.classList.remove("open")});
+  });
+});
+document.addEventListener("click",()=>document.querySelectorAll(".dd").forEach(d=>d.classList.remove("open")));
+
+/* dropdown links → scroll to layers AND open the right tab */
+document.querySelectorAll("[data-tab]").forEach(a=>{
+  a.addEventListener("click",()=>{
+    activateTab(a.dataset.tab);
+    document.querySelectorAll(".dd").forEach(d=>d.classList.remove("open"));
+  });
+});
+
+/* stats counter */
+const counters=document.querySelectorAll("[data-count]");
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=+el.dataset.count,dur=1400,t0=performance.now();
+    (function tick(t){
+      const p=Math.min((t-t0)/dur,1);
+      el.textContent=Math.floor(target*(1-Math.pow(1-p,3))).toLocaleString("ar")+"+";
+      if(p<1)requestAnimationFrame(tick);
+    })(t0);
+    io.unobserve(el);
+  });
+},{threshold:.5});
+counters.forEach(c=>io.observe(c));
+</script>
+</body>
+</html>
